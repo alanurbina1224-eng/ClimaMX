@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClimaMX | Tu clima, tu mundo</title>
+
+    <meta name="description" content="Consulta el clima y pronóstico de las ciudades de México con ClimaMX.">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Tipografía -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="inicio">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg navbar-clima sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand brand" href="index.html">
+                <i class="bi bi-cloud-sun-fill"></i>
+                Clima<span>MX</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pronostico.html">Pronóstico</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ciudades.html">Explorar ciudades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="favoritos.html">Mis favoritos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="nosotros.html">Nosotros</a>
+                    </li>
+                </ul>
+
+                <button id="themeToggle" class="theme-button" aria-label="Cambiar tema">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PORTADA -->
+    <header class="hero-clima">
+        <div class="container hero-content">
+
+            <div class="hero-label">
+                <i class="bi bi-globe-americas"></i>
+                MÉXICO · INFORMACIÓN METEOROLÓGICA
+            </div>
+
+            <h1>Tu clima.<br><span>Tu mundo.</span></h1>
+
+            <p>
+                Descubre el clima de México, anticipa tus planes
+                y disfruta cada día con información actualizada.
+            </p>
+
+            <form id="searchForm" class="search-box">
+
+                <i class="bi bi-search"></i>
+
+                <input type="search"
+                    id="cityInput"
+                    placeholder="Busca una ciudad de México..."
+                    aria-label="Buscar ciudad"
+                    required>
+
+                <button type="submit" class="btn-primary-clima">
+                    Consultar clima
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div id="searchResults" class="search-results"></div>
+
+            <button id="locationBtn" class="location-button">
+                <i class="bi bi-geo-alt-fill"></i>
+                Usar mi ubicación
+            </button>
+
+            <div class="hero-tags">
+                <span><i class="bi bi-check-circle"></i> Datos actualizados</span>
+                <span><i class="bi bi-check-circle"></i> Pronósticos diarios</span>
+                <span><i class="bi bi-check-circle"></i> Acceso gratuito</span>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container main-content">
+
+        <div id="statusMessage" role="status" aria-live="polite"></div>
+
+        <!-- ENCABEZADO -->
+        <section class="section-heading">
+            <div>
+                <span class="eyebrow">TU PANEL METEOROLÓGICO</span>
+                <h2>El clima de hoy</h2>
+                <p>Todo lo que necesitas saber antes de salir.</p>
+            </div>
+
+            <button id="refreshBtn" class="outline-button">
+                <i class="bi bi-arrow-clockwise"></i>
+                Actualizar
+            </button>
+        </section>
+
+        <!-- CLIMA ACTUAL -->
+        <section class="row g-4">
+
+            <div class="col-lg-8">
+
+                <article class="weather-card">
+
+                    <div class="weather-top">
+                        <div>
+                            <span class="live-label">
+                                <span class="live-dot"></span>
+                                CONDICIONES ACTUALES
+                            </span>
+
+                            <h2 id="cityName">Ciudad de México</h2>
+                            <p id="currentDate">Consultando información...</p>
+                        </div>
+
+                        <button id="favoriteBtn"
+                            class="favorite-button"
+                            aria-label="Guardar ciudad favorita">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="weather-main">
+
+                        <div id="weatherIcon" class="weather-icon">
+                            <i class="bi bi-cloud-sun"></i>
+                        </div>
+
+                        <div>
+                            <div id="temperature" class="temperature">--°</div>
+                            <h3 id="weatherDescription">Cargando clima</h3>
+                            <p>
+                                Sensación térmica:
+                                <strong id="feelsLike">--°C</strong>
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="weather-range">
+                        <span>
+                            <i class="bi bi-arrow-up"></i>
+                            Máxima <strong id="maxTemp">--°</strong>
+                        </span>
+
+                        <span>
+                            <i class="bi bi-arrow-down"></i>
+                            Mínima <strong id="minTemp">--°</strong>
+                        </span>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- CIUDADES POPULARES -->
+            <div class="col-lg-4">
+
+                <aside class="panel-card popular-panel">
+
+                    <span class="eyebrow">EXPLORA MÉXICO</span>
+                    <h3>Ciudades populares</h3>
+                    <p>Consulta tus destinos favoritos.</p>
+
+                    <div class="city-list">
+
+                        <button class="city-option" data-city="Ciudad de México">
+                            <i class="bi bi-buildings"></i>
+                            <span>Ciudad de México</span>
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+
+                        <button class="city-option" data-city="Guadalajara">
+                            <i class="bi bi-buildings"></i>
+                            <span>Guadalajara</span>
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+
+                        <button class="city-option" data-city="Monterrey">
+                            <i class="bi bi-buildings"></i>
+                            <span>Monterrey</span>
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+
+                        <button class="city-option" data-city="Cancún">
+                            <i class="bi bi-water"></i>
+                            <span>Cancún</span>
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+
+                        <button class="city-option" data-city="Mérida">
+                            <i class="bi bi-sun"></i>
+                            <span>Mérida</span>
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                    <a href="ciudades.html" class="text-link">
+                        Explorar más ciudades
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="section-space">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">CONOCE TU ENTORNO</span>
+                    <h2>Detalles del clima</h2>
+                    <p>Información meteorológica a profundidad.</p>
+                </div>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-6 col-md-4 col-xl-2">
+                    <article class="metric-card">
+                        <div class="metric-icon blue">
+                            <i class="bi bi-droplet-fill"></i>
+                        </div>
+                        <p>Humedad</p>
+                        <h3 id="humidity">--%</h3>
+                        <small>Humedad relativa</small>
+                    </article>
+                </div>
+
+                <div class="col-6 col-md-4 col-xl-2">
+                    <article class="metric-card">
+                        <div class="metric-icon green">
+                            <i class="bi bi-wind"></i>
+                        </div>
+                        <p>Viento</p>
+                        <h3 id="wind">--</h3>
+                        <small>Velocidad en km/h</small>
+                    </article>
+                </div>
+
+                <div class="col-6 col-md-4 col-xl-2">
+                    <article class="metric-card">
+                        <div class="metric-icon purple">
+                            <i class="bi bi-speedometer2"></i>
+                        </div>
+                        <p>Presión</p>
+                        <h3 id="pressure">--</h3>
+                        <small>Presión en hPa</small>
+                    </article>
+                </div>
+
+                <div class="col-6 col-md-4 col-xl-2">
+                    <article class="metric-card">
+                        <div class="metric-icon orange">
+                            <i class="bi bi-brightness-high-fill"></i>
+                        </div>
+                        <p>Índice UV</p>
+                        <h3 id="uvIndex">--</h3>
+                        <small>Máximo del día</small>
+                    </article>
+                </div>
+
+                <div class="col-6 col-md-4 col-xl-2">
+                    <article class="metric-card">
+                        <div class="metric-icon cyan">
+                            <i class="bi bi-cloud-rain-fill"></i>
+                        </div>
+                        <p>Lluvia</p>
+                        <h3 id="rainChance">--%</h3>
+                        <small>Probabilidad máxima</small>
+                    </article>
+                </div>
+
+                <div class="col-6 col-md-4 col-xl-2">
+                    <article class="metric-card">
+                        <div class="metric-icon pink">
+                            <i class="bi bi-cloud-fill"></i>
+                        </div>
+                        <p>Nubosidad</p>
+                        <h3 id="cloudCover">--%</h3>
+                        <small>Cobertura del cielo</small>
+                    </article>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PRONÓSTICO -->
+        <section class="section-space">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PLANIFICA TU SEMANA</span>
+                    <h2>Pronóstico de 5 días</h2>
+                    <p>Prepárate para lo que viene.</p>
+                </div>
+
+                <a href="pronostico.html" class="outline-button">
+                    Ver pronóstico completo
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div id="forecastContainer" class="forecast-grid">
+                <p>Consultando pronóstico...</p>
+            </div>
+
+        </section>
+
+        <!-- GRÁFICA -->
+        <section class="section-space">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DATOS QUE COBRAN VIDA</span>
+                    <h2>Temperatura por hora</h2>
+                    <p>Observa cómo cambia la temperatura durante el día.</p>
+                </div>
+            </div>
+
+            <div class="panel-card chart-card">
+                <div class="chart-container">
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- AMANECER Y ATARDECER -->
+        <section class="section-space">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <article class="sun-card sunrise-card">
+                        <i class="bi bi-sunrise-fill"></i>
+                        <div>
+                            <p>Amanecer</p>
+                            <h2 id="sunrise">--:--</h2>
+                            <small>Comienza un nuevo día.</small>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6">
+                    <article class="sun-card sunset-card">
+                        <i class="bi bi-sunset-fill"></i>
+                        <div>
+                            <p>Atardecer</p>
+                            <h2 id="sunset">--:--</h2>
+                            <small>Disfruta los últimos rayos del sol.</small>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RECOMENDACIONES -->
+        <section class="section-space">
+
+            <div class="recommendation-card">
+
+                <div class="recommendation-icon">
+                    <i class="bi bi-lightbulb-fill"></i>
+                </div>
+
+                <div>
+                    <span class="eyebrow">CLIMAMX TE ACOMPAÑA</span>
+                    <h2>Consejo del día</h2>
+                    <p id="weatherAdvice">
+                        Consulta las condiciones meteorológicas
+                        antes de planificar tus actividades.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMACIÓN -->
+        <section class="section-space about-banner">
+
+            <span class="eyebrow">TECNOLOGÍA AL SERVICIO DE TODOS</span>
+
+            <h2>El clima nunca había sido tan sencillo.</h2>
+
+            <p>
+                ClimaMX combina tecnología, diseño y datos meteorológicos
+                para ayudarte a tomar mejores decisiones cada día.
+            </p>
+
+            <a href="nosotros.html" class="btn-primary-clima">
+                Conoce nuestro proyecto
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer-clima">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-5">
+                    <a href="index.html" class="brand">
+                        <i class="bi bi-cloud-sun-fill"></i>
+                        Clima<span>MX</span>
+                    </a>
+
+                    <p>
+                        Tu compañero meteorológico para descubrir
+                        y disfrutar cada rincón de México.
+                    </p>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Explorar</h5>
+                    <a href="index.html">Inicio</a>
+                    <a href="pronostico.html">Pronóstico</a>
+                    <a href="ciudades.html">Ciudades</a>
+                    <a href="favoritos.html">Favoritos</a>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Proyecto académico</h5>
+                    <p>Alan Urbina Guzman</p>
+                    <p>Escuela Bancaria y Comercial</p>
+                    <p>Programación y diseño de aplicaciones</p>
+
+                    <a href="https://open-meteo.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Datos proporcionados por Open-Meteo
+                    </a>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footer-bottom">
+                <span>© 2026 ClimaMX. Proyecto académico EBC.</span>
+                <span>Diseñado para México <i class="bi bi-heart-fill"></i></span>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- BIBLIOTECAS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <!-- JAVASCRIPT PERSONALIZADO -->
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

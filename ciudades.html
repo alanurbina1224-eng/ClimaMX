@@ -1,0 +1,918 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explorar ciudades | ClimaMX</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .destination-card {
+            height: 100%;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: 0.35s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(37, 99, 235, 0.15);
+        }
+
+        .destination-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #172554, #38bdf8);
+        }
+
+        .destination-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .destination-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                transparent,
+                rgba(15, 23, 42, 0.7)
+            );
+            pointer-events: none;
+        }
+
+        .region-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.92);
+            color: #1d4ed8;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .destination-title {
+            position: absolute;
+            bottom: 15px;
+            left: 22px;
+            z-index: 2;
+            color: white;
+        }
+
+        .destination-title h3 {
+            font-size: 29px;
+            margin-bottom: 0;
+        }
+
+        .destination-title small {
+            color: #e0f2fe;
+        }
+
+        .destination-body {
+            padding: 25px;
+        }
+
+        .destination-body p {
+            color: var(--muted);
+            font-size: 15px;
+            min-height: 72px;
+        }
+
+        .destination-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--background);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 18px 0;
+        }
+
+        .destination-info i {
+            color: var(--primary);
+            font-size: 25px;
+        }
+
+        .destination-info span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .destination-info strong {
+            color: var(--text);
+            font-size: 18px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .region-filter {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: 0.25s;
+        }
+
+        .region-filter:hover,
+        .region-filter.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .explore-stat {
+            text-align: center;
+            padding: 25px 15px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            height: 100%;
+        }
+
+        .explore-stat i {
+            color: var(--primary);
+            font-size: 30px;
+        }
+
+        .explore-stat h3 {
+            font-size: 30px;
+            margin: 10px 0 3px;
+        }
+
+        .explore-stat p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .destination-item[hidden] {
+            display: none !important;
+        }
+    </style>
+
+</head>
+
+<body data-page="ciudades">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg navbar-clima sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand brand" href="index.html">
+                <i class="bi bi-cloud-sun-fill"></i>
+                Clima<span>MX</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="pronostico.html">Pronóstico</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="ciudades.html">Explorar ciudades</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="favoritos.html">Mis favoritos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="nosotros.html">Nosotros</a>
+                    </li>
+
+                </ul>
+
+                <button id="themeToggle" class="theme-button" aria-label="Cambiar tema">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- PORTADA -->
+    <header class="page-header">
+
+        <div class="container">
+
+            <div class="hero-label">
+                <i class="bi bi-compass-fill"></i>
+                DESCUBRE CADA RINCÓN DE MÉXICO
+            </div>
+
+            <h1>Un país, infinitos climas.</h1>
+
+            <p>
+                Desde las montañas del norte hasta las playas del Caribe.
+                Descubre el clima de los destinos más increíbles de México.
+            </p>
+
+        </div>
+
+    </header>
+
+    <main class="container main-content">
+
+        <!-- ESTADÍSTICAS -->
+        <section class="row g-3">
+
+            <div class="col-6 col-lg-3">
+                <article class="explore-stat">
+                    <i class="bi bi-map-fill"></i>
+                    <h3>32</h3>
+                    <p>Entidades federativas</p>
+                </article>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <article class="explore-stat">
+                    <i class="bi bi-buildings-fill"></i>
+                    <h3>12</h3>
+                    <p>Destinos destacados</p>
+                </article>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <article class="explore-stat">
+                    <i class="bi bi-calendar-week"></i>
+                    <h3>5 días</h3>
+                    <p>De pronóstico</p>
+                </article>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <article class="explore-stat">
+                    <i class="bi bi-cloud-check-fill"></i>
+                    <h3>API</h3>
+                    <p>Datos actualizados</p>
+                </article>
+            </div>
+
+        </section>
+
+        <!-- BUSCADOR Y FILTROS -->
+        <section class="section-space panel-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">ENCUENTRA TU PRÓXIMO DESTINO</span>
+                    <h2>Explorador de ciudades</h2>
+                    <p>Busca entre nuestros destinos o filtra por región.</p>
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="search"
+                    id="cityFilter"
+                    class="form-control"
+                    placeholder="Busca una ciudad o estado..."
+                    aria-label="Filtrar destinos">
+
+            </div>
+
+            <div class="filter-buttons">
+
+                <button class="region-filter active" data-region="todas">
+                    Todas
+                </button>
+
+                <button class="region-filter" data-region="norte">
+                    Norte
+                </button>
+
+                <button class="region-filter" data-region="centro">
+                    Centro
+                </button>
+
+                <button class="region-filter" data-region="occidente">
+                    Occidente
+                </button>
+
+                <button class="region-filter" data-region="sur">
+                    Sur
+                </button>
+
+                <button class="region-filter" data-region="sureste">
+                    Sureste
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- DESTINOS -->
+        <section class="section-space">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">MÉXICO TE ESPERA</span>
+                    <h2>Destinos destacados</h2>
+                    <p id="resultsCount">12 destinos disponibles</p>
+                </div>
+
+            </div>
+
+            <div class="row g-4" id="citiesContainer"></div>
+
+            <div id="noCities" class="empty-state mt-4" hidden>
+
+                <i class="bi bi-search"></i>
+
+                <h3>No encontramos destinos</h3>
+
+                <p>Intenta buscar otra ciudad o selecciona una región diferente.</p>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMACIÓN SOBRE MÉXICO -->
+        <section class="section-space">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">CONOCE NUESTRO PAÍS</span>
+                    <h2>La diversidad climática de México</h2>
+                    <p>Cada región tiene características que la hacen única.</p>
+                </div>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon orange">
+                            <i class="bi bi-sun-fill"></i>
+                        </div>
+
+                        <h3>Clima seco</h3>
+
+                        <p>
+                            Presente en amplias zonas del norte del país,
+                            con precipitaciones escasas y variaciones
+                            importantes de temperatura.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon green">
+                            <i class="bi bi-tree-fill"></i>
+                        </div>
+
+                        <h3>Clima templado</h3>
+
+                        <p>
+                            Característico de muchas regiones del centro,
+                            especialmente en zonas elevadas con
+                            temperaturas moderadas.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon cyan">
+                            <i class="bi bi-water"></i>
+                        </div>
+
+                        <h3>Clima tropical</h3>
+
+                        <p>
+                            Frecuente en las costas y el sureste,
+                            con temperaturas cálidas y temporadas
+                            de lluvias.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BANNER FINAL -->
+        <section class="section-space about-banner">
+
+            <span class="eyebrow">TU PRÓXIMA AVENTURA COMIENZA AQUÍ</span>
+
+            <h2>¿Listo para descubrir México?</h2>
+
+            <p>
+                Consulta el pronóstico meteorológico antes de viajar
+                y disfruta cada destino con una mejor planificación.
+            </p>
+
+            <a href="pronostico.html" class="btn-primary-clima">
+                Consultar pronóstico
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer-clima">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-5">
+
+                    <a href="index.html" class="brand">
+                        <i class="bi bi-cloud-sun-fill"></i>
+                        Clima<span>MX</span>
+                    </a>
+
+                    <p>Descubre México, un clima a la vez.</p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>Explorar</h5>
+
+                    <a href="index.html">Inicio</a>
+                    <a href="pronostico.html">Pronóstico</a>
+                    <a href="ciudades.html">Ciudades</a>
+                    <a href="favoritos.html">Favoritos</a>
+                    <a href="nosotros.html">Nosotros</a>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Proyecto académico</h5>
+
+                    <p>Alan Urbina Guzman</p>
+                    <p>Escuela Bancaria y Comercial</p>
+                    <p>Programación y diseño de aplicaciones</p>
+
+                    <a href="https://open-meteo.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Datos meteorológicos: Open-Meteo
+                    </a>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footer-bottom">
+
+                <span>© 2026 ClimaMX. Proyecto académico EBC.</span>
+
+                <span>
+                    Diseñado para México
+                    <i class="bi bi-heart-fill"></i>
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- BIBLIOTECAS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+
+    <!-- EXPLORADOR DE CIUDADES -->
+    <script>
+
+        const destinations = [
+
+            {
+                name: "Ciudad de México",
+                state: "Ciudad de México",
+                region: "centro",
+                label: "Centro",
+                lat: 19.4326,
+                lon: -99.1332,
+                icon: "buildings",
+                description: "Historia, cultura, gastronomía y una de las ciudades más vibrantes del mundo."
+            },
+
+            {
+                name: "Guadalajara",
+                state: "Jalisco",
+                region: "occidente",
+                label: "Occidente",
+                lat: 20.6597,
+                lon: -103.3496,
+                icon: "music-note-beamed",
+                description: "La tierra del mariachi, las tradiciones y la identidad cultural mexicana."
+            },
+
+            {
+                name: "Monterrey",
+                state: "Nuevo León",
+                region: "norte",
+                label: "Norte",
+                lat: 25.6866,
+                lon: -100.3161,
+                icon: "mountain",
+                description: "Una ciudad moderna rodeada de impresionantes paisajes montañosos."
+            },
+
+            {
+                name: "Cancún",
+                state: "Quintana Roo",
+                region: "sureste",
+                label: "Sureste",
+                lat: 21.1619,
+                lon: -86.8515,
+                icon: "water",
+                description: "Playas de arena blanca, aguas turquesas y la belleza del Caribe mexicano."
+            },
+
+            {
+                name: "Mérida",
+                state: "Yucatán",
+                region: "sureste",
+                label: "Sureste",
+                lat: 20.9674,
+                lon: -89.5926,
+                icon: "sun",
+                description: "Arquitectura colonial, cultura maya y una extraordinaria gastronomía."
+            },
+
+            {
+                name: "Puebla",
+                state: "Puebla",
+                region: "centro",
+                label: "Centro",
+                lat: 19.0414,
+                lon: -98.2063,
+                icon: "buildings",
+                description: "Una ciudad llena de historia, arquitectura y tradiciones gastronómicas."
+            },
+
+            {
+                name: "Oaxaca",
+                state: "Oaxaca",
+                region: "sur",
+                label: "Sur",
+                lat: 17.0732,
+                lon: -96.7266,
+                icon: "palette",
+                description: "Colores, artesanías, sabores y una enorme riqueza cultural."
+            },
+
+            {
+                name: "Tijuana",
+                state: "Baja California",
+                region: "norte",
+                label: "Norte",
+                lat: 32.5149,
+                lon: -117.0382,
+                icon: "globe-americas",
+                description: "Una ciudad fronteriza con una identidad multicultural y dinámica."
+            },
+
+            {
+                name: "Puerto Vallarta",
+                state: "Jalisco",
+                region: "occidente",
+                label: "Occidente",
+                lat: 20.6534,
+                lon: -105.2253,
+                icon: "water",
+                description: "Atardeceres espectaculares, playas y montañas junto al océano Pacífico."
+            },
+
+            {
+                name: "Querétaro",
+                state: "Querétaro",
+                region: "centro",
+                label: "Centro",
+                lat: 20.5888,
+                lon: -100.3899,
+                icon: "bank",
+                description: "Historia, arquitectura colonial y una ciudad llena de encanto."
+            },
+
+            {
+                name: "Acapulco",
+                state: "Guerrero",
+                region: "sur",
+                label: "Sur",
+                lat: 16.8531,
+                lon: -99.8237,
+                icon: "water",
+                description: "Una emblemática bahía mexicana rodeada de playas y paisajes tropicales."
+            },
+
+            {
+                name: "Chihuahua",
+                state: "Chihuahua",
+                region: "norte",
+                label: "Norte",
+                lat: 28.6353,
+                lon: -106.0889,
+                icon: "sun",
+                description: "Paisajes desérticos, historia y la grandeza del norte mexicano."
+            }
+
+        ];
+
+        const regionColors = {
+            norte: ["#92400e", "#f59e0b"],
+            centro: ["#1e3a8a", "#38bdf8"],
+            occidente: ["#065f46", "#34d399"],
+            sur: ["#7c2d12", "#fb923c"],
+            sureste: ["#155e75", "#22d3ee"]
+        };
+
+        const cityImages = {
+            "Ciudad de México": "https://images.unsplash.com/photo-1518659526054-190340b32735?w=800&auto=format&fit=crop&q=80"
+        };
+
+        const container = document.getElementById("citiesContainer");
+
+        destinations.forEach((city, index) => {
+
+            const colors = regionColors[city.region];
+
+            const item = document.createElement("div");
+
+            item.className = "col-md-6 col-xl-4 destination-item";
+
+            item.dataset.region = city.region;
+
+            item.dataset.search = city.name + " " + city.state;
+
+            const image = cityImages[city.name]
+                ? `<img src="${cityImages[city.name]}"
+                    alt="Vista de ${city.name}"
+                    loading="lazy"
+                    onerror="this.style.display='none'">`
+                : "";
+
+            item.innerHTML = `
+
+                <article class="destination-card">
+
+                    <div class="destination-image"
+                        style="background:linear-gradient(135deg,${colors[0]},${colors[1]})">
+
+                        ${image}
+
+                        <i class="bi bi-${city.icon}"
+                            style="position:absolute;top:35px;right:25px;font-size:100px;color:rgba(255,255,255,.25)">
+                        </i>
+
+                        <span class="region-tag">
+                            ${city.label}
+                        </span>
+
+                        <div class="destination-title">
+                            <h3>${city.name}</h3>
+                            <small>
+                                <i class="bi bi-geo-alt-fill"></i>
+                                ${city.state}
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="destination-body">
+
+                        <p>${city.description}</p>
+
+                        <div class="destination-info">
+
+                            <i class="bi bi-cloud-sun-fill"></i>
+
+                            <span>Clima actual</span>
+
+                            <strong id="destinationTemp${index}">
+                                --°C
+                            </strong>
+
+                        </div>
+
+                        <a href="index.html?city=${encodeURIComponent(city.name)}&lat=${city.lat}&lon=${city.lon}"
+                            class="btn-primary-clima w-100">
+
+                            Consultar clima
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            `;
+
+            container.appendChild(item);
+
+        });
+
+        // FILTROS DE BÚSQUEDA
+
+        let activeRegion = "todas";
+
+        function normalizeText(text) {
+
+            return text
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+
+        }
+
+        function filterDestinations() {
+
+            const search = normalizeText(
+                document.getElementById("cityFilter").value
+            );
+
+            let count = 0;
+
+            document.querySelectorAll(".destination-item")
+                .forEach(item => {
+
+                    const matchesRegion =
+                        activeRegion === "todas" ||
+                        item.dataset.region === activeRegion;
+
+                    const matchesSearch =
+                        normalizeText(item.dataset.search)
+                        .includes(search);
+
+                    const visible = matchesRegion && matchesSearch;
+
+                    item.hidden = !visible;
+
+                    if (visible) count++;
+
+                });
+
+            document.getElementById("resultsCount").textContent =
+                `${count} ${count === 1 ? "destino disponible" : "destinos disponibles"}`;
+
+            document.getElementById("noCities").hidden = count !== 0;
+
+        }
+
+        document.getElementById("cityFilter")
+            .addEventListener("input", filterDestinations);
+
+        document.querySelectorAll(".region-filter")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    document.querySelectorAll(".region-filter")
+                        .forEach(btn => btn.classList.remove("active"));
+
+                    button.classList.add("active");
+
+                    activeRegion = button.dataset.region;
+
+                    filterDestinations();
+
+                });
+
+            });
+
+        // TEMPERATURAS ACTUALES CON OPEN-METEO
+
+        async function loadDestinationTemperatures() {
+
+            const latitudes = destinations.map(city => city.lat).join(",");
+            const longitudes = destinations.map(city => city.lon).join(",");
+
+            const url =
+                `https://api.open-meteo.com/v1/forecast?latitude=${latitudes}&longitude=${longitudes}&current=temperature_2m&timezone=auto`;
+
+            try {
+
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error("No se pudo consultar el clima");
+                }
+
+                const data = await response.json();
+
+                const results = Array.isArray(data) ? data : [data];
+
+                results.forEach((weather, index) => {
+
+                    const element = document.getElementById(
+                        `destinationTemp${index}`
+                    );
+
+                    const temperature = weather.current?.temperature_2m;
+
+                    if (element && Number.isFinite(temperature)) {
+
+                        element.textContent =
+                            `${Math.round(temperature)}°C`;
+
+                    }
+
+                });
+
+            } catch (error) {
+
+                console.error("Error al consultar destinos:", error);
+
+                document.querySelectorAll("[id^='destinationTemp']")
+                    .forEach(element => {
+
+                        element.textContent = "No disponible";
+
+                    });
+
+            }
+
+        }
+
+        loadDestinationTemperatures();
+
+    </script>
+
+</body>
+</html>

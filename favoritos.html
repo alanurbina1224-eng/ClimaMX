@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mis favoritos | ClimaMX</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .favorites-hero {
+            background:
+                radial-gradient(circle at 85% 15%, #818cf8, transparent 40%),
+                linear-gradient(135deg, #172554, #2563eb, #6366f1);
+        }
+
+        .favorite-summary {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 25px;
+            height: 100%;
+            box-shadow: var(--shadow);
+        }
+
+        .summary-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 65px;
+            height: 65px;
+            border-radius: 20px;
+            font-size: 30px;
+        }
+
+        .summary-pink {
+            background: #fce7f3;
+            color: #db2777;
+        }
+
+        .summary-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .summary-green {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .favorite-summary h3 {
+            font-size: 29px;
+            margin-bottom: 0;
+        }
+
+        .favorite-summary p {
+            color: var(--muted);
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .favorite-city-card {
+            overflow: hidden;
+            height: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .favorite-city-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .favorite-city-top {
+            position: relative;
+            padding: 25px;
+            color: white;
+            background: linear-gradient(135deg, #1e3a8a, #38bdf8);
+        }
+
+        .favorite-city-top h3 {
+            font-size: 25px;
+            padding-right: 40px;
+        }
+
+        .favorite-city-top p {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        .remove-favorite {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 13px;
+            background: rgba(255,255,255,.18);
+            color: white;
+            font-size: 18px;
+            transition: .25s;
+        }
+
+        .remove-favorite:hover {
+            background: #e11d48;
+        }
+
+        .favorite-weather {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .favorite-weather i {
+            font-size: 65px;
+            color: #fef3c7;
+        }
+
+        .favorite-temperature {
+            font-size: 55px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .favorite-condition {
+            font-size: 14px;
+            color: #e0f2fe;
+        }
+
+        .favorite-city-body {
+            padding: 25px;
+        }
+
+        .favorite-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .favorite-detail {
+            background: var(--background);
+            border-radius: 14px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .favorite-detail i {
+            color: var(--primary);
+            font-size: 23px;
+        }
+
+        .favorite-detail small {
+            display: block;
+            color: var(--muted);
+            margin: 5px 0;
+        }
+
+        .favorite-detail strong {
+            font-size: 20px;
+        }
+
+        .danger-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #fff1f2;
+            color: #e11d48;
+            border: 1px solid #fecdd3;
+            border-radius: 13px;
+            padding: 12px 18px;
+            transition: .25s;
+        }
+
+        .danger-button:hover {
+            background: #e11d48;
+            color: white;
+        }
+
+        .favorite-empty {
+            padding: 65px 25px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 30px;
+        }
+
+        .empty-heart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 25px;
+            border-radius: 35px;
+            background: #fce7f3;
+            color: #db2777;
+            font-size: 50px;
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        .favorite-empty p {
+            color: var(--muted);
+            max-width: 500px;
+            margin: 15px auto 25px;
+        }
+
+        .favorite-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+    </style>
+
+</head>
+
+<body data-page="favoritos">
+
+    <!-- NAVEGACIÓN -->
+
+    <nav class="navbar navbar-expand-lg navbar-clima sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand brand" href="index.html">
+                <i class="bi bi-cloud-sun-fill"></i>
+                Clima<span>MX</span>
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="pronostico.html">Pronóstico</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="ciudades.html">Explorar ciudades</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="favoritos.html">Mis favoritos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="nosotros.html">Nosotros</a>
+                    </li>
+
+                </ul>
+
+                <button id="themeToggle"
+                    class="theme-button"
+                    aria-label="Cambiar tema">
+
+                    <i class="bi bi-moon-stars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- PORTADA -->
+
+    <header class="page-header favorites-hero">
+
+        <div class="container">
+
+            <div class="hero-label">
+                <i class="bi bi-heart-fill"></i>
+                TUS LUGARES ESPECIALES
+            </div>
+
+            <h1>Tus ciudades, siempre cerca.</h1>
+
+            <p>
+                Guarda los lugares que más te importan y consulta
+                su clima cuando quieras, desde un solo lugar.
+            </p>
+
+        </div>
+
+    </header>
+
+    <main class="container main-content">
+
+        <!-- RESUMEN -->
+
+        <section class="row g-4">
+
+            <div class="col-md-4">
+
+                <article class="favorite-summary">
+
+                    <div class="summary-icon summary-pink">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+
+                    <div>
+                        <h3 id="favoriteCount">0</h3>
+                        <p>Ciudades favoritas</p>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <article class="favorite-summary">
+
+                    <div class="summary-icon summary-blue">
+                        <i class="bi bi-cloud-check-fill"></i>
+                    </div>
+
+                    <div>
+                        <h3 id="updatedCount">0</h3>
+                        <p>Ciudades actualizadas</p>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <article class="favorite-summary">
+
+                    <div class="summary-icon summary-green">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <div>
+                        <h3>Local</h3>
+                        <p>Almacenamiento personal</p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CIUDADES GUARDADAS -->
+
+        <section class="section-space">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">TU COLECCIÓN PERSONAL</span>
+
+                    <h2>Mis ciudades favoritas</h2>
+
+                    <p>Consulta y administra tus destinos guardados.</p>
+
+                </div>
+
+                <a href="ciudades.html" class="btn-primary-clima">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Agregar ciudades
+
+                </a>
+
+            </div>
+
+            <div id="favoritesToolbar" class="panel-card mb-4" hidden>
+
+                <div class="row g-3 align-items-center">
+
+                    <div class="col-lg-6">
+
+                        <input type="search"
+                            id="favoriteSearch"
+                            class="form-control"
+                            placeholder="Buscar entre mis favoritos..."
+                            aria-label="Buscar favoritos">
+
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+
+                            <button id="refreshFavorites" class="outline-button">
+
+                                <i class="bi bi-arrow-clockwise"></i>
+                                Actualizar
+
+                            </button>
+
+                            <button id="clearFavorites" class="danger-button">
+
+                                <i class="bi bi-trash"></i>
+                                Eliminar todos
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="favoritesStatus"
+                role="status"
+                aria-live="polite"
+                class="mb-3">
+            </div>
+
+            <div id="favoritesContainer" class="row g-4"></div>
+
+            <!-- ESTADO VACÍO -->
+
+            <div id="emptyFavorites" class="favorite-empty">
+
+                <div class="empty-heart">
+
+                    <i class="bi bi-heart"></i>
+
+                </div>
+
+                <span class="eyebrow">COMIENZA TU COLECCIÓN</span>
+
+                <h2>Aún no tienes ciudades favoritas</h2>
+
+                <p>
+                    Explora México, consulta el clima de tus ciudades
+                    preferidas y presiona el corazón para guardarlas
+                    en tu colección personal.
+                </p>
+
+                <div class="favorite-actions">
+
+                    <a href="ciudades.html" class="btn-primary-clima">
+
+                        <i class="bi bi-compass"></i>
+                        Explorar ciudades
+
+                    </a>
+
+                    <a href="index.html" class="outline-button">
+
+                        <i class="bi bi-house"></i>
+                        Ir al inicio
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div id="noFavoriteResults" class="empty-state mt-4" hidden>
+
+                <i class="bi bi-search"></i>
+
+                <h3>No encontramos coincidencias</h3>
+
+                <p>Intenta buscar otra ciudad de tu colección.</p>
+
+            </div>
+
+        </section>
+
+        <!-- BENEFICIOS -->
+
+        <section class="section-space">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">HECHO PARA TI</span>
+
+                    <h2>Una experiencia personalizada</h2>
+
+                    <p>Disfruta todas las ventajas de tus favoritos.</p>
+
+                </div>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon pink">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+
+                        <h3>Tus lugares especiales</h3>
+
+                        <p>
+                            Guarda tu ciudad, tus destinos de viaje
+                            o los lugares donde viven tus seres queridos.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon blue">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+
+                        <h3>Acceso rápido</h3>
+
+                        <p>
+                            Consulta las condiciones meteorológicas
+                            sin realizar búsquedas repetitivas.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon green">
+                            <i class="bi bi-device-ssd-fill"></i>
+                        </div>
+
+                        <h3>Guardado automático</h3>
+
+                        <p>
+                            Tus favoritos permanecen almacenados
+                            en este navegador mediante localStorage.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INSTRUCCIONES -->
+
+        <section class="section-space panel-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">ES MUY FÁCIL</span>
+
+                    <h2>¿Cómo guardar una ciudad?</h2>
+
+                </div>
+
+            </div>
+
+            <div class="row g-4 text-center">
+
+                <div class="col-md-4">
+
+                    <div class="metric-icon blue mx-auto">
+                        <i class="bi bi-search"></i>
+                    </div>
+
+                    <h4>1. Busca</h4>
+
+                    <p style="color:var(--muted)">
+                        Encuentra una ciudad de México.
+                    </p>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="metric-icon orange mx-auto">
+                        <i class="bi bi-cloud-sun-fill"></i>
+                    </div>
+
+                    <h4>2. Consulta</h4>
+
+                    <p style="color:var(--muted)">
+                        Visualiza su información meteorológica.
+                    </p>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="metric-icon pink mx-auto">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+
+                    <h4>3. Guarda</h4>
+
+                    <p style="color:var(--muted)">
+                        Presiona el corazón para agregarla a favoritos.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BANNER FINAL -->
+
+        <section class="section-space about-banner">
+
+            <span class="eyebrow">CADA LUGAR TIENE SU HISTORIA</span>
+
+            <h2>El mundo comienza en tus favoritos.</h2>
+
+            <p>
+                Descubre nuevos destinos y mantente informado
+                sobre el clima de los lugares que más te gustan.
+            </p>
+
+            <a href="ciudades.html" class="btn-primary-clima">
+
+                Descubrir ciudades
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="footer-clima">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-5">
+
+                    <a href="index.html" class="brand">
+
+                        <i class="bi bi-cloud-sun-fill"></i>
+                        Clima<span>MX</span>
+
+                    </a>
+
+                    <p>Los lugares que amas, siempre cerca de ti.</p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>Explorar</h5>
+
+                    <a href="index.html">Inicio</a>
+                    <a href="pronostico.html">Pronóstico</a>
+                    <a href="ciudades.html">Ciudades</a>
+                    <a href="favoritos.html">Favoritos</a>
+                    <a href="nosotros.html">Nosotros</a>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Proyecto académico</h5>
+
+                    <p>Alan Urbina Guzman</p>
+                    <p>Escuela Bancaria y Comercial</p>
+                    <p>Programación y diseño de aplicaciones</p>
+
+                    <a href="https://open-meteo.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Datos meteorológicos: Open-Meteo
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footer-bottom">
+
+                <span>© 2026 ClimaMX. Proyecto académico EBC.</span>
+
+                <span>
+
+                    Diseñado para México
+                    <i class="bi bi-heart-fill"></i>
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <button id="backToTop"
+        class="back-to-top"
+        aria-label="Volver arriba">
+
+        <i class="bi bi-arrow-up"></i>
+
+    </button>
+
+    <!-- BIBLIOTECAS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="api.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

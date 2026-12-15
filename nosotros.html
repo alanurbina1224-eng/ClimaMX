@@ -1,0 +1,1308 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nosotros | ClimaMX</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .about-hero {
+            padding: 100px 0;
+            background:
+                radial-gradient(circle at 80% 20%, #38bdf8, transparent 40%),
+                linear-gradient(135deg, #0f172a, #1e40af);
+        }
+
+        .about-hero-icon {
+            font-size: 100px;
+            color: #bae6fd;
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        .about-intro {
+            padding: 40px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-intro h2 {
+            font-size: 38px;
+            letter-spacing: -1px;
+        }
+
+        .about-intro p {
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .about-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 320px;
+            height: 100%;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #1e3a8a, #38bdf8);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .about-visual i {
+            font-size: 100px;
+            color: #fef3c7;
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        .about-visual h2 {
+            font-size: 45px;
+            font-weight: 800;
+        }
+
+        .about-visual p {
+            color: #dbeafe;
+            margin: 0;
+        }
+
+        .technology-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px 20px;
+            text-align: center;
+            height: 100%;
+            box-shadow: var(--shadow);
+            transition: .3s;
+        }
+
+        .technology-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .technology-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 22px;
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        .technology-card h3 {
+            font-size: 23px;
+        }
+
+        .technology-card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .tech-html {
+            color: #ea580c;
+            background: #ffedd5;
+        }
+
+        .tech-css {
+            color: #2563eb;
+            background: #dbeafe;
+        }
+
+        .tech-js {
+            color: #a16207;
+            background: #fef9c3;
+        }
+
+        .tech-bootstrap {
+            color: #7c3aed;
+            background: #ede9fe;
+        }
+
+        .tech-api {
+            color: #0891b2;
+            background: #cffafe;
+        }
+
+        .tech-chart {
+            color: #db2777;
+            background: #fce7f3;
+        }
+
+        .architecture-step {
+            position: relative;
+            text-align: center;
+            padding: 25px 15px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            height: 100%;
+        }
+
+        .architecture-step > i {
+            font-size: 40px;
+            color: var(--primary);
+        }
+
+        .architecture-step h4 {
+            font-size: 20px;
+            margin-top: 15px;
+        }
+
+        .architecture-step p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 0;
+        }
+
+        .api-panel {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: white;
+            border-radius: 30px;
+            padding: 40px;
+        }
+
+        .api-panel p {
+            color: #cbd5e1;
+        }
+
+        .api-panel .eyebrow {
+            color: #7dd3fc;
+        }
+
+        .api-code {
+            padding: 22px;
+            background: #020617;
+            border: 1px solid #334155;
+            border-radius: 17px;
+            color: #86efac;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .api-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 14px 0;
+            color: #e0f2fe;
+        }
+
+        .api-feature i {
+            color: #86efac;
+        }
+
+        .profile-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 115px;
+            height: 115px;
+            margin: 0 auto 25px;
+            background: var(--gradient);
+            color: white;
+            font-size: 37px;
+            font-weight: 800;
+            border-radius: 35px;
+        }
+
+        .profile-card p {
+            color: var(--muted);
+        }
+
+        .academic-detail {
+            padding: 18px;
+            background: var(--background);
+            border-radius: 15px;
+            margin-top: 12px;
+        }
+
+        .academic-detail small {
+            display: block;
+            color: var(--muted);
+        }
+
+        .academic-detail strong {
+            display: block;
+            margin-top: 5px;
+        }
+
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin-bottom: 12px;
+        }
+
+        .faq-item summary {
+            font-weight: 600;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .faq-item p {
+            color: var(--muted);
+            margin: 15px 0 0;
+        }
+
+        @media (max-width: 767px) {
+
+            .about-intro,
+            .api-panel,
+            .profile-card {
+                padding: 25px;
+            }
+
+            .about-hero {
+                padding: 65px 0;
+            }
+
+            .about-intro h2 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body data-page="nosotros">
+
+    <!-- NAVEGACIÓN -->
+
+    <nav class="navbar navbar-expand-lg navbar-clima sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand brand" href="index.html">
+                <i class="bi bi-cloud-sun-fill"></i>
+                Clima<span>MX</span>
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="pronostico.html">Pronóstico</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="ciudades.html">Explorar ciudades</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="favoritos.html">Mis favoritos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="nosotros.html">Nosotros</a>
+                    </li>
+
+                </ul>
+
+                <button id="themeToggle"
+                    class="theme-button"
+                    aria-label="Cambiar tema">
+
+                    <i class="bi bi-moon-stars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- PORTADA -->
+
+    <header class="page-header about-hero">
+
+        <div class="container">
+
+            <div class="about-hero-icon">
+                <i class="bi bi-cloud-sun-fill"></i>
+            </div>
+
+            <div class="hero-label">
+                <i class="bi bi-stars"></i>
+                TECNOLOGÍA, INNOVACIÓN Y DISEÑO
+            </div>
+
+            <h1>Mucho más que el clima.</h1>
+
+            <p>
+                Conectamos tecnología e información meteorológica
+                para transformar la manera en que descubres México.
+            </p>
+
+        </div>
+
+    </header>
+
+    <main class="container main-content">
+
+        <!-- PRESENTACIÓN -->
+
+        <section class="about-intro">
+
+            <div class="row g-4 align-items-center">
+
+                <div class="col-lg-7">
+
+                    <span class="eyebrow">NUESTRA HISTORIA</span>
+
+                    <h2>¿Qué es ClimaMX?</h2>
+
+                    <p>
+                        ClimaMX es una aplicación web responsiva desarrollada
+                        para consultar las condiciones meteorológicas actuales
+                        y los pronósticos de diferentes ciudades de México.
+                    </p>
+
+                    <p>
+                        El proyecto surge como una propuesta académica
+                        que combina el desarrollo web, el diseño de interfaces
+                        y la integración de servicios RESTful.
+                    </p>
+
+                    <p>
+                        Nuestro propósito es presentar información
+                        meteorológica de manera clara, accesible,
+                        dinámica y visualmente atractiva.
+                    </p>
+
+                    <a href="index.html" class="btn-primary-clima">
+
+                        Explorar la aplicación
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <div class="about-visual">
+
+                        <i class="bi bi-cloud-sun-fill"></i>
+
+                        <h2>ClimaMX</h2>
+
+                        <p>Tu clima. Tu mundo.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MISIÓN, VISIÓN Y OBJETIVO -->
+
+        <section class="section-space">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">LO QUE NOS IMPULSA</span>
+                    <h2>Nuestra esencia</h2>
+                    <p>Diseñamos tecnología pensando en las personas.</p>
+                </div>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon blue">
+                            <i class="bi bi-bullseye"></i>
+                        </div>
+
+                        <h3>Misión</h3>
+
+                        <p>
+                            Facilitar el acceso a información meteorológica
+                            actualizada mediante una plataforma intuitiva,
+                            accesible y fácil de utilizar.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon purple">
+                            <i class="bi bi-eye-fill"></i>
+                        </div>
+
+                        <h3>Visión</h3>
+
+                        <p>
+                            Consolidar una propuesta digital que contribuya
+                            a mejorar la planificación de las actividades
+                            cotidianas mediante el uso de tecnología.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon green">
+                            <i class="bi bi-trophy-fill"></i>
+                        </div>
+
+                        <h3>Objetivo</h3>
+
+                        <p>
+                            Desarrollar una aplicación web funcional,
+                            responsiva y dinámica mediante HTML, CSS,
+                            JavaScript, Bootstrap y una API RESTful.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROBLEMÁTICA Y SOLUCIÓN -->
+
+        <section class="section-space">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">UNA NECESIDAD REAL</span>
+                    <h2>Del problema a la solución</h2>
+                </div>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon orange">
+                            <i class="bi bi-exclamation-circle-fill"></i>
+                        </div>
+
+                        <h3>El problema</h3>
+
+                        <p>
+                            Las condiciones meteorológicas cambian
+                            constantemente y pueden afectar los traslados,
+                            viajes y actividades al aire libre.
+                        </p>
+
+                        <p>
+                            Algunas plataformas presentan demasiada
+                            información o interfaces complicadas,
+                            dificultando una consulta rápida.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon green">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+
+                        <h3>Nuestra solución</h3>
+
+                        <p>
+                            ClimaMX reúne las condiciones actuales,
+                            pronósticos, indicadores y recomendaciones
+                            en una interfaz organizada y atractiva.
+                        </p>
+
+                        <p>
+                            Además, permite guardar ciudades favoritas
+                            y consultar información desde distintos
+                            tamaños de pantalla.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TECNOLOGÍAS -->
+
+        <section class="section-space">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">DETRÁS DE LA APLICACIÓN</span>
+                    <h2>Tecnologías utilizadas</h2>
+                    <p>Herramientas que hacen posible ClimaMX.</p>
+                </div>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-6 col-lg-4">
+
+                    <article class="technology-card">
+
+                        <div class="technology-logo tech-html">
+                            <i class="bi bi-filetype-html"></i>
+                        </div>
+
+                        <h3>HTML5</h3>
+
+                        <p>
+                            Estructura semántica y organización
+                            de las páginas web.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-6 col-lg-4">
+
+                    <article class="technology-card">
+
+                        <div class="technology-logo tech-css">
+                            <i class="bi bi-filetype-css"></i>
+                        </div>
+
+                        <h3>CSS3</h3>
+
+                        <p>
+                            Identidad visual, animaciones,
+                            colores y diseño personalizado.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-6 col-lg-4">
+
+                    <article class="technology-card">
+
+                        <div class="technology-logo tech-js">
+                            JS
+                        </div>
+
+                        <h3>JavaScript</h3>
+
+                        <p>
+                            Interactividad, consumo de API
+                            y actualización dinámica del DOM.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-6 col-lg-4">
+
+                    <article class="technology-card">
+
+                        <div class="technology-logo tech-bootstrap">
+                            <i class="bi bi-bootstrap-fill"></i>
+                        </div>
+
+                        <h3>Bootstrap 5</h3>
+
+                        <p>
+                            Sistema de rejilla, componentes
+                            y diseño responsivo.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-6 col-lg-4">
+
+                    <article class="technology-card">
+
+                        <div class="technology-logo tech-api">
+                            <i class="bi bi-cloud-download-fill"></i>
+                        </div>
+
+                        <h3>Open-Meteo</h3>
+
+                        <p>
+                            Servicio RESTful de información
+                            meteorológica y geocodificación.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-6 col-lg-4">
+
+                    <article class="technology-card">
+
+                        <div class="technology-logo tech-chart">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+
+                        <h3>Chart.js</h3>
+
+                        <p>
+                            Representación gráfica e interactiva
+                            de los datos meteorológicos.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ARQUITECTURA -->
+
+        <section class="section-space panel-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">FUNCIONAMIENTO INTERNO</span>
+                    <h2>Arquitectura de la aplicación</h2>
+                    <p>Así viaja la información dentro de ClimaMX.</p>
+                </div>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-sm-6 col-lg-3">
+
+                    <article class="architecture-step">
+
+                        <i class="bi bi-person-circle"></i>
+
+                        <h4>01. Usuario</h4>
+
+                        <p>Realiza una búsqueda de ciudad.</p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+
+                    <article class="architecture-step">
+
+                        <i class="bi bi-code-slash"></i>
+
+                        <h4>02. JavaScript</h4>
+
+                        <p>Genera una solicitud HTTP mediante fetch.</p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+
+                    <article class="architecture-step">
+
+                        <i class="bi bi-cloud-arrow-down-fill"></i>
+
+                        <h4>03. API RESTful</h4>
+
+                        <p>Devuelve los datos en formato JSON.</p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+
+                    <article class="architecture-step">
+
+                        <i class="bi bi-display"></i>
+
+                        <h4>04. Interfaz</h4>
+
+                        <p>Muestra los resultados dinámicamente.</p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INTEGRACIÓN DE API -->
+
+        <section class="section-space api-panel">
+
+            <div class="row g-4 align-items-center">
+
+                <div class="col-lg-6">
+
+                    <span class="eyebrow">INTEGRACIÓN CON TERCEROS</span>
+
+                    <h2>Open-Meteo API</h2>
+
+                    <p>
+                        Open-Meteo proporciona información meteorológica
+                        mediante servicios web que permiten consultar
+                        condiciones actuales y pronósticos.
+                    </p>
+
+                    <div class="api-feature">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Respuestas en formato JSON.
+                    </div>
+
+                    <div class="api-feature">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Geocodificación de ciudades.
+                    </div>
+
+                    <div class="api-feature">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Pronósticos meteorológicos.
+                    </div>
+
+                    <div class="api-feature">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Acceso sin clave para uso no comercial.
+                    </div>
+
+                    <a href="https://open-meteo.com/en/docs"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-primary-clima mt-3">
+
+                        Documentación oficial
+                        <i class="bi bi-box-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <h5>Ejemplo de solicitud HTTP</h5>
+
+                    <pre class="api-code">GET /v1/forecast
+
+latitude=19.4326
+longitude=-99.1332
+current=temperature_2m
+timezone=auto</pre>
+
+                    <h5 class="mt-4">Ejemplo ilustrativo de respuesta JSON</h5>
+
+                    <pre class="api-code">{
+  "latitude": 19.43,
+  "longitude": -99.13,
+  "current": {
+    "temperature_2m": 23.5
+  }
+}</pre>
+
+                    <small>
+                        Los valores anteriores son ilustrativos,
+                        no una consulta meteorológica actual.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CARACTERÍSTICAS -->
+
+        <section class="section-space">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">EXPERIENCIA DIGITAL</span>
+                    <h2>Características del proyecto</h2>
+                </div>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon blue">
+                            <i class="bi bi-phone-fill"></i>
+                        </div>
+
+                        <h3>Responsivo</h3>
+
+                        <p>Adaptado a computadoras, tabletas y teléfonos.</p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon purple">
+                            <i class="bi bi-moon-stars-fill"></i>
+                        </div>
+
+                        <h3>Personalizable</h3>
+
+                        <p>Modo claro y oscuro para diferentes preferencias.</p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon pink">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+
+                        <h3>Interactivo</h3>
+
+                        <p>Buscadores, filtros y almacenamiento de favoritos.</p>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="feature-card">
+
+                        <div class="metric-icon green">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </div>
+
+                        <h3>Dinámico</h3>
+
+                        <p>Información meteorológica obtenida mediante API.</p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMACIÓN ACADÉMICA -->
+
+        <section class="section-space">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">CONOCE AL DESARROLLADOR</span>
+                    <h2>Proyecto académico</h2>
+                </div>
+
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    AU
+                </div>
+
+                <h2>Alan Urbina Guzman</h2>
+
+                <p>Desarrollador del proyecto ClimaMX</p>
+
+                <div class="row g-3 mt-3">
+
+                    <div class="col-md-6">
+
+                        <div class="academic-detail">
+
+                            <small>Institución</small>
+
+                            <strong>
+                                Escuela Bancaria y Comercial
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="academic-detail">
+
+                            <small>Asignatura</small>
+
+                            <strong>
+                                Programación y diseño de aplicaciones
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="academic-detail">
+
+                            <small>Docente</small>
+
+                            <strong>
+                                Miguel Angel Gonzalez Guzman
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="academic-detail">
+
+                            <small>Periodo</small>
+
+                            <strong>Diciembre de 2026</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PREGUNTAS FRECUENTES -->
+
+        <section class="section-space">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">RESOLVEMOS TUS DUDAS</span>
+                    <h2>Preguntas frecuentes</h2>
+                </div>
+
+            </div>
+
+            <details class="faq-item">
+
+                <summary>¿ClimaMX es gratuito?</summary>
+
+                <p>
+                    Sí. ClimaMX es un proyecto académico de consulta
+                    meteorológica sin costo para el usuario.
+                </p>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>¿De dónde provienen los datos?</summary>
+
+                <p>
+                    Los datos meteorológicos provienen del servicio
+                    RESTful Open-Meteo.
+                </p>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>¿Dónde se guardan mis favoritos?</summary>
+
+                <p>
+                    Las ciudades favoritas se almacenan localmente
+                    en tu navegador mediante localStorage.
+                    No necesitas crear una cuenta.
+                </p>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>¿Puedo utilizar ClimaMX desde mi celular?</summary>
+
+                <p>
+                    Sí. La aplicación utiliza Bootstrap y estilos
+                    responsivos para adaptarse a diferentes dispositivos.
+                </p>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>¿Los pronósticos son completamente exactos?</summary>
+
+                <p>
+                    No. Los pronósticos son estimaciones meteorológicas
+                    y pueden cambiar. Para situaciones de emergencia,
+                    consulta las alertas de las autoridades oficiales.
+                </p>
+
+            </details>
+
+        </section>
+
+        <!-- FUENTES -->
+
+        <section class="section-space panel-card">
+
+            <span class="eyebrow">RECURSOS DEL PROYECTO</span>
+
+            <h2>Fuentes y documentación</h2>
+
+            <div class="city-list">
+
+                <a href="https://open-meteo.com/en/docs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="city-option">
+
+                    <i class="bi bi-cloud-sun"></i>
+
+                    <span>Open-Meteo — Weather API</span>
+
+                    <i class="bi bi-box-arrow-up-right"></i>
+
+                </a>
+
+                <a href="https://getbootstrap.com/docs/5.3/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="city-option">
+
+                    <i class="bi bi-bootstrap"></i>
+
+                    <span>Bootstrap 5 — Documentación</span>
+
+                    <i class="bi bi-box-arrow-up-right"></i>
+
+                </a>
+
+                <a href="https://developer.mozilla.org/es/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="city-option">
+
+                    <i class="bi bi-code-slash"></i>
+
+                    <span>MDN — Tecnologías web</span>
+
+                    <i class="bi bi-box-arrow-up-right"></i>
+
+                </a>
+
+                <a href="https://www.chartjs.org/docs/latest/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="city-option">
+
+                    <i class="bi bi-bar-chart"></i>
+
+                    <span>Chart.js — Documentación</span>
+
+                    <i class="bi bi-box-arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- BANNER FINAL -->
+
+        <section class="section-space about-banner">
+
+            <span class="eyebrow">EL FUTURO COMIENZA HOY</span>
+
+            <h2>Descubre México con ClimaMX.</h2>
+
+            <p>
+                Una experiencia que combina programación,
+                innovación y diseño para acercarte al clima.
+            </p>
+
+            <a href="index.html" class="btn-primary-clima">
+
+                Comenzar a explorar
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="footer-clima">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-5">
+
+                    <a href="index.html" class="brand">
+
+                        <i class="bi bi-cloud-sun-fill"></i>
+                        Clima<span>MX</span>
+
+                    </a>
+
+                    <p>Tecnología que transforma tu día.</p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>Explorar</h5>
+
+                    <a href="index.html">Inicio</a>
+                    <a href="pronostico.html">Pronóstico</a>
+                    <a href="ciudades.html">Ciudades</a>
+                    <a href="favoritos.html">Favoritos</a>
+                    <a href="nosotros.html">Nosotros</a>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Proyecto académico</h5>
+
+                    <p>Alan Urbina Guzman</p>
+                    <p>Escuela Bancaria y Comercial</p>
+                    <p>Programación y diseño de aplicaciones</p>
+
+                    <a href="https://open-meteo.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Datos meteorológicos: Open-Meteo
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footer-bottom">
+
+                <span>© 2026 ClimaMX. Proyecto académico EBC.</span>
+
+                <span>
+                    Diseñado para México
+                    <i class="bi bi-heart-fill"></i>
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <button id="backToTop"
+        class="back-to-top"
+        aria-label="Volver arriba">
+
+        <i class="bi bi-arrow-up"></i>
+
+    </button>
+
+    <!-- BIBLIOTECAS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="api.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
